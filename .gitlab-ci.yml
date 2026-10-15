@@ -1,0 +1,26 @@
+stages: [test, deploy]
+
+default:
+  image: python:3.13-slim-bookworm
+  tags: [saas-linux-small-amd64]
+
+workflow:
+  rules:
+    - if: '$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'
+
+test-profile:
+  stage: test
+  script:
+    - python -m unittest discover -s tests -v
+
+pages:
+  stage: deploy
+  resource_group: profile-assets
+  timeout: 15m
+  script:
+    - python scripts/refresh_profile.py
+  pages:
+    publish: public
+  artifacts:
+    paths: [public]
+    expire_in: 7 days

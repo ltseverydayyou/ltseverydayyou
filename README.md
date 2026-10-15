@@ -36,7 +36,7 @@
 <p align="center">
   <a href="https://open.spotify.com/user/316a6txgaro3ethw6pochw3uripy">
     <img
-      src="https://spotify-recently-played-readme.vercel.app/api?user=316a6txgaro3ethw6pochw3uripy&v=20261014211103"
+      src="https://spotify-recently-played-readme.vercel.app/api?user=316a6txgaro3ethw6pochw3uripy"
       alt="Spotify recently played"
     />
   </a>
@@ -45,7 +45,7 @@
 <p align="center">
   <a href="https://discord.com/users/641335879381680129">
     <img
-      src="https://lanyard.cnrad.dev/api/641335879381680129?theme=dark&animated=true&v=20261014211103"
+      src="https://lanyard.cnrad.dev/api/641335879381680129?theme=dark&animated=true"
       alt="Discord presence"
     />
   </a>
@@ -54,32 +54,32 @@
 <p align="center">
   <a href="https://discord.gg/zzjYhtMGFD">
     <img
-      src="./assets/discord-server-card.svg"
+      src="https://ltseverydayyou.gitlab.io/ltseverydayyou/discord-server-card.svg"
       alt="Discord server"
     />
   </a>
 </p>
 
-## GitHub Stats
+## GitLab Stats
 
 <p align="center">
   <img
     width="48%"
-    src="https://streak-stats.demolab.com?user=ltseverydayyou&theme=tokyonight&hide_border=true&background=00000000&v=20261014211103"
-    alt="GitHub streak"
+    src="https://ltseverydayyou.gitlab.io/ltseverydayyou/streak.svg"
+    alt="GitLab activity streak"
   />
   <img
     width="48%"
-    src="https://github-profile-summary-cards.vercel.app/api/cards/repos-per-language?username=ltseverydayyou&theme=tokyonight&v=20261014211103"
-    alt="Top languages"
+    src="https://ltseverydayyou.gitlab.io/ltseverydayyou/languages.svg"
+    alt="GitLab projects by primary language"
   />
 </p>
 
 <p align="center">
   <img
     width="96%"
-    src="https://github-profile-summary-cards.vercel.app/api/cards/profile-details?username=ltseverydayyou&theme=tokyonight&v=20261014211103"
-    alt="Profile details"
+    src="https://ltseverydayyou.gitlab.io/ltseverydayyou/activity.svg"
+    alt="Public GitLab activity"
   />
 </p>
 
@@ -87,7 +87,7 @@
 
 <p align="center">
   <img
-    src="https://raw.githubusercontent.com/ltseverydayyou/ltseverydayyou/refs/heads/output/snake.svg"
-    alt="Snake animation"
+    src="https://ltseverydayyou.gitlab.io/ltseverydayyou/snake.svg"
+    alt="GitLab contribution snake animation"
   />
 </p>
