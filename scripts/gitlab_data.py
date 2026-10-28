@@ -1,5 +1,6 @@
 import datetime as dt
 import json
+import os
 import time
 import urllib.error
 import urllib.parse
@@ -16,6 +17,8 @@ def request(path, params=None):
     if params:
         url += "?" + urllib.parse.urlencode(params)
     req = urllib.request.Request(url, headers={"User-Agent": "GitLab-profile-assets/1.0"})
+    if token := os.environ.get("GITLAB_TOKEN"):
+        req.add_header("Authorization", f"Bearer {token}")
     for attempt in range(3):
         try:
             with urllib.request.urlopen(req, timeout=40) as reply:
