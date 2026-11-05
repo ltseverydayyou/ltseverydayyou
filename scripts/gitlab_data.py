@@ -33,7 +33,7 @@ def request(path, params=None):
         url += "?" + urllib.parse.urlencode(params)
     req = urllib.request.Request(url, headers={"User-Agent": "GitLab-profile-assets/1.0"})
     if token := os.environ.get("GITLAB_TOKEN"):
-        req.add_header("Authorization", f"Bearer {token}")
+        req.add_unredirected_header("Authorization", f"Bearer {token}")
     for attempt in range(ATTEMPTS):
         try:
             with urllib.request.urlopen(req, timeout=40) as reply:
