@@ -6,10 +6,25 @@ import urllib.error
 import urllib.parse
 import urllib.request
 from collections import Counter
-from concurrent.futures import ThreadPoolExecutor
+from email.utils import parsedate_to_datetime
 from zoneinfo import ZoneInfo
 
 ROOT = "https://gitlab.com/api/v4"
+RETRYABLE = {429, 500, 502, 503, 504}
+ATTEMPTS = 4
+MAX_WAIT = 120
+
+
+def retry_delay(err, attempt):
+    value = err.headers.get("Retry-After", "").strip() if err.headers else ""
+    if value.isdecimal():
+        return max(1, int(value))
+    if value:
+        try:
+            return max(1, parsedate_to_datetime(value).timestamp() - time.time())
+        except (TypeError, ValueError, OverflowError):
+            pass
+    return 60 if err.code == 429 else 2 ** attempt
 
 
 def request(path, params=None):
@@ -19,16 +34,21 @@ def request(path, params=None):
     req = urllib.request.Request(url, headers={"User-Agent": "GitLab-profile-assets/1.0"})
     if token := os.environ.get("GITLAB_TOKEN"):
         req.add_header("Authorization", f"Bearer {token}")
-    for attempt in range(3):
+    for attempt in range(ATTEMPTS):
         try:
             with urllib.request.urlopen(req, timeout=40) as reply:
                 return json.load(reply), reply.headers
         except urllib.error.HTTPError as err:
-            if err.code not in (429, 502, 503, 504) or attempt == 2:
+            if err.code not in RETRYABLE or attempt == ATTEMPTS - 1:
                 raise
-            time.sleep(min(10, int(err.headers.get("Retry-After", 2 ** attempt))))
+            delay = retry_delay(err, attempt)
+            if delay > MAX_WAIT:
+                raise
+            print(f"GitLab API returned HTTP {err.code} for {path}; retrying in {delay:.0f}s.", flush=True)
+            err.close()
+            time.sleep(delay)
         except (TimeoutError, urllib.error.URLError):
-            if attempt == 2:
+            if attempt == ATTEMPTS - 1:
                 raise
             time.sleep(2 ** attempt)
 
@@ -66,22 +86,19 @@ def projects(config):
             found = list(pages("/projects", {"search": user, "search_namespaces": "true"}))
         except (urllib.error.HTTPError, urllib.error.URLError, TimeoutError):
             print("Namespace search unavailable; using the configured project IDs.", flush=True)
-    ids = set(config["projects"])
-    ids.update(p["id"] for p in found if visible(p, user))
-
-    def lookup(pid):
+    result = {p["id"]: p for p in found if visible(p, user)}
+    for pid in sorted(set(config["projects"]) - result.keys()):
         try:
-            return request(f"/projects/{pid}")[0]
+            project = request(f"/projects/{pid}")[0]
         except urllib.error.HTTPError as err:
             if err.code == 404:
-                return None
+                continue
             raise
-
-    with ThreadPoolExecutor(max_workers=4) as pool:
-        result = [p for p in pool.map(lookup, sorted(ids)) if p and visible(p, user)]
+        if visible(project, user):
+            result[pid] = project
     if not result:
         raise ValueError("No public projects found; keeping the previous deployment")
-    return result
+    return [result[pid] for pid in sorted(result)]
 
 
 def daily(events, user, today, zone):
@@ -120,20 +137,15 @@ def collect(config, today=None):
     repos = projects(config)
     start = today - dt.timedelta(days=366)
 
-    def activity(project):
-        pid = project["id"]
-        langs = request(f"/projects/{pid}/languages")[0]
-        if not isinstance(langs, dict):
-            raise ValueError(f"Invalid language data for project {pid}")
-        events = list(pages(f"/projects/{pid}/events", {"after": str(start), "sort": "desc"}))
-        print(f"Read {project['path_with_namespace']}: {len(events)} public events", flush=True)
-        return langs, events
-
-    with ThreadPoolExecutor(max_workers=4) as pool:
-        rows = list(pool.map(activity, repos))
     langs = Counter()
     events = []
-    for lang, items in rows:
+    for project in repos:
+        pid = project["id"]
+        lang = request(f"/projects/{pid}/languages")[0]
+        if not isinstance(lang, dict):
+            raise ValueError(f"Invalid language data for project {pid}")
+        items = list(pages(f"/projects/{pid}/events", {"after": str(start), "sort": "desc"}))
+        print(f"Read {project['path_with_namespace']}: {len(items)} public events", flush=True)
         if lang:
             langs[max(lang, key=lang.get)] += 1
         events.extend(items)
