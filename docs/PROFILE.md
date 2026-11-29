@@ -24,6 +24,8 @@ python -m http.server 8080 --directory public
 
 The README uses an animated GIF so the snake remains visible in GitLab image previews that do not run SVG CSS animations. The README embeds the committed GIF snapshot directly to avoid external image proxy failures, and links to the current Pages animation. Refresh and commit public/snake.gif to update the embedded snapshot; Pages regenerates a fresh randomized animation on each deployment. Each GIF contains multiple randomized runs before looping. The SVG remains available as a separate asset. The generator requires Pillow 12.1.1 (install with python -m pip install Pillow==12.1.1).
 
+The local banner, social links, language showcase and generated SVG cards use a neutral charcoal palette with small SVG animations. Static values and icons remain visible if the renderer does not support animation. Spotify and personal Discord presence are externally generated and retain their provider styling.
+
 ## API references
 
 - [GitLab project events](https://docs.gitlab.com/api/events/#list-a-projects-visible-events)

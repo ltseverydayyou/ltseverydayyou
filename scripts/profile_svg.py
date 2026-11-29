@@ -2,9 +2,9 @@ import datetime as dt
 import math
 from html import escape
 
-COLORS = ["#24283b", "#384478", "#586ab2", "#7aa2f7", "#bb9af7"]
-INK = "#f0edf9"
-MUTED = "#aab1c6"
+COLORS = ["#303030", "#31543b", "#47764a", "#70a36c", "#a2ce8a"]
+INK = "#ededed"
+MUTED = "#a5a5a5"
 
 
 def text(x, y, value, size=14, color=INK, **attrs):
@@ -19,37 +19,38 @@ def svg(width, height, title, content):
         f'<title id="title">{escape(title)}</title>'
         '<style>text{font-family:"Segoe UI",Arial,sans-serif}</style>'
         f'<rect x=".5" y=".5" width="{width - 1}" height="{height - 1}" '
-        'rx="12" fill="#151821" stroke="#303447"/>' + content + '</svg>\n'
+        'rx="8" fill="#202020" stroke="#3a3a3a"/>' + content + '</svg>\n'
     )
 
 
 def streak_card(data):
-    body = text(24, 34, "GitLab activity streak", 20, "#e5dcff", font_weight=700)
+    body = text(24, 34, "GitLab activity streak", 20, "#eeeeee", font_weight=700)
     for x, value, label in [
         (78, data["events"], "Public events"),
         (225, data["current_streak"], "Current streak"),
         (372, data["longest_streak"], "Longest streak"),
     ]:
-        body += text(x, 101, f"{value:,}", 32, "#bb9af7", text_anchor="middle", font_weight=600)
+        body += text(x, 101, f"{value:,}", 32, "#eeeeee", text_anchor="middle", font_weight=600)
         body += text(x, 128, label, 13, MUTED, text_anchor="middle")
         body += text(x, 150, "last 365 days" if x == 78 else "days", 11, MUTED, text_anchor="middle")
-    body += '<path d="M24 174H426" stroke="#303447"/>'
+    body += '<path d="M24 174H426" stroke="#3a3a3a"/>'
+    body += '<circle cx="420" cy="191" r="3" fill="#83aa80"><animate attributeName="opacity" values=".5;1;.5" dur="3s" repeatCount="indefinite"/></circle>'
     body += text(24, 191, f"Public repositories · {data['timezone']}", 11, MUTED)
     body += text(24, 208, f"Updated {data['date']}", 10, MUTED)
     return svg(450, 220, f"{data['username']} GitLab contribution streak", body)
 
 
 def language_card(data):
-    body = text(24, 34, "Projects by primary language", 20, "#e5dcff", font_weight=700)
+    body = text(24, 34, "Projects by primary language", 20, "#eeeeee", font_weight=700)
     langs = list(data["languages"].items())
     if len(langs) > 5:
         langs = langs[:4] + [("Other", sum(n for _, n in langs[4:]))]
     total = sum(data["languages"].values())
-    palette = ["#7aa2f7", "#bb9af7", "#9ece6a", "#e0af68", "#73daca"]
+    palette = ["#c1a47b", "#83aa80", "#b0b0b0", "#d1b36e", "#8a9caa"]
     for i, (lang, count) in enumerate(langs):
         y = 66 + i * 25
         body += text(24, y, lang, 13)
-        body += f'<rect x="172" y="{y - 10}" width="180" height="8" rx="4" fill="#292e3c"/><rect x="172" y="{y - 10}" width="{max(2, round(180 * count / total, 2))}" height="8" rx="4" fill="{palette[i]}"/>'
+        body += f'<rect x="172" y="{y - 10}" width="180" height="8" rx="4" fill="#333333"/><rect x="172" y="{y - 10}" width="{max(2, round(180 * count / total, 2))}" height="8" rx="4" fill="{palette[i]}"><animate attributeName="width" from="0" to="{max(2, round(180 * count / total, 2))}" dur=".7s" begin="{i*.08}s" fill="freeze"/></rect>'
         body += text(420, y, str(count), 13, MUTED, text_anchor="end")
     if not langs:
         body += text(24, 92, "No language data yet", 14, MUTED)
@@ -96,11 +97,12 @@ def heatmap(data, top, animated=False, route=None, duration=0):
 
 
 def activity_card(data):
-    body = text(24, 34, f"{data['username']} · GitLab", 20, "#e5dcff", font_weight=700)
+    body = text(24, 34, f"{data['username']} · GitLab", 20, "#eeeeee", font_weight=700)
     values = [("Public projects", data["projects"]), ("Stars", data["stars"]), ("Forks", data["forks"]), ("Active days", data["active_days"])]
     for i, (label, value) in enumerate(values):
         body += text(40 + i * 225, 71, f"{label}: {value:,}", 14)
     body += heatmap(data, 112)
+    body += '<circle cx="915" cy="28" r="3" fill="#83aa80"><animate attributeName="opacity" values=".5;1;.5" dur="3s" repeatCount="indefinite"/></circle>'
     body += text(40, 246, f"{data['events']:,} public events in 365 days · {data['timezone']} · {data['date']}", 11, MUTED)
     return svg(940, 264, f"{data['username']} public GitLab activity", body)
 
@@ -125,14 +127,14 @@ def snake_card(data):
     duration = (len(route) - 1) * .07
     frames = "".join(f'{i / (len(route) - 1) * 100:.4f}%{{transform:translate({40 + x * 16}px,{66 + y * 16}px)}}' for i, (x, y) in enumerate(route))
     body = '<style>@keyframes walk{' + frames + '}.seg{animation:walk ' + f'{duration:.3f}s linear infinite' + '}@media(prefers-reduced-motion:reduce){.seg{display:none}.food{animation:none!important}}</style>'
-    body += text(24, 30, "GitLab contribution snake", 19, "#e5dcff", font_weight=700)
+    body += text(24, 30, "GitLab contribution snake", 19, "#eeeeee", font_weight=700)
     body += heatmap(data, 66, True, route, duration)
     for i in range(6, -1, -1):
         delay = 0 if i == 0 else -(duration - i * .07)
-        fill = "#e0af68" if i == 0 else "#bb9af7"
+        fill = "#dfbc79" if i == 0 else "#a2ce8a"
         body += f'<g class="seg" style="animation-delay:{delay:.3f}s"><rect width="12" height="12" rx="4" fill="{fill}" opacity="{1 - i * .065:.3f}"/>'
         if i == 0:
-            body += '<circle cx="3" cy="3" r="1.2" fill="#1a1b26"/><circle cx="9" cy="3" r="1.2" fill="#1a1b26"/>'
+            body += '<circle cx="3" cy="3" r="1.2" fill="#202020"/><circle cx="9" cy="3" r="1.2" fill="#202020"/>'
         body += '</g>'
     body += text(40, 224, f"{data['events']:,} public GitLab events · last 365 days", 11, MUTED)
     return svg(940, 242, f"Snake animation of {data['username']} public GitLab contributions", body)

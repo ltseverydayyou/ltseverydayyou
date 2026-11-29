@@ -5,8 +5,8 @@ from collections import deque
 from PIL import Image, ImageDraw, ImageFont
 from profile_svg import COLORS, grid
 
-PALETTE = ["#151821", "#303447", "#e5dcff", "#aab1c6", *COLORS,
-           "#b38af8", "#9f78e6", "#8e69d3", "#805ac0", "#7150ae", "#66479c", "#f7d68b"]
+PALETTE = ["#202020", "#3a3a3a", "#eeeeee", "#a5a5a5", *COLORS,
+           "#d3b37e", "#c6a674", "#b99a69", "#a88b60", "#997d57", "#89704c", "#f7d68b"]
 BG, BORDER, INK, MUTED = range(4)
 HEAD = 15
 
