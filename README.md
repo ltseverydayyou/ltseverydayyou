@@ -80,8 +80,7 @@
 ## Contribution Snake
 
 <p align="center">
-  <img
-    src="https://ltseverydayyou.gitlab.io/ltseverydayyou/snake.gif?v=2"
-    alt="GitLab contribution snake animation"
-  />
+  <a href="https://ltseverydayyou.gitlab.io/ltseverydayyou/snake.gif">
+    <img src="./public/snake.gif" width="940" alt="GitLab contribution snake animation" />
+  </a>
 </p>
