@@ -24,13 +24,7 @@
 </p>
 
 <p align="center">
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-plain.svg" height="40" alt="HTML5" />
-  <img width="12" />
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" height="40" alt="Python" />
-  <img width="12" />
-  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/lua/lua-original.svg" height="40" alt="Lua" />
-  <img width="12" />
-  <img src="https://raw.githubusercontent.com/luau-lang/site/master/logo.svg" height="40" alt="LuaU" />
+  <img src="./assets/language-stack.svg" width="760" alt="Luau, Lua, Python, Java, C#, JavaScript, TypeScript, Kotlin, Go, HTML and CSS, PowerShell, C++" />
 </p>
 
 <p align="center">
@@ -55,12 +49,12 @@
   <a href="https://discord.gg/zzjYhtMGFD">
     <img
       src="https://ltseverydayyou.gitlab.io/ltseverydayyou/discord-server-card.svg"
-      alt="Discord server"
+      alt="Nameless Admin Discord community - join server" width="760"
     />
   </a>
 </p>
 
-## GitLab Stats
+## GitLab Activity
 
 <p align="center">
   <img

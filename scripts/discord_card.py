@@ -33,13 +33,15 @@ def render(root):
         print(f"Discord invite lookup failed ({err}); keeping the bundled server card.", flush=True)
     else:
         for node in card.iter(f"{{{ns}}}text"):
-            value = node.text or ""
-            if value.endswith(" online"):
+            field = node.get("id")
+            if field == "online":
                 node.text = online
-            elif value.endswith(" members"):
+            elif field == "members":
                 node.text = members
-            elif node.get("x") == "162" and node.get("y") == "58":
-                node.text = name
+            elif field == "guild-name":
+                node.text = name[:28] + ("..." if len(name) > 28 else "")
+            elif field == "refresh-status":
+                node.text = "Refreshed from Discord invite"
         if guild.get("icon") and guild.get("id"):
             url = f"https://cdn.discordapp.com/icons/{guild['id']}/{guild['icon']}.png?size=128"
             try:
@@ -50,7 +52,4 @@ def render(root):
             except OSError as err:
                 print(f"Discord icon lookup failed ({err}); keeping the bundled icon.", flush=True)
         print("Refreshed the Discord server card.", flush=True)
-    for node in card.iter(f"{{{ns}}}text"):
-        if node.text == "Updated via GitHub Actions":
-            node.text = "Updated via GitLab CI"
     return ET.tostring(card, encoding="unicode") + "\n"
