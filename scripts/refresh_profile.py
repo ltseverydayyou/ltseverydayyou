@@ -2,6 +2,7 @@ import argparse
 import json
 from pathlib import Path
 
+from snake_gif import render as snake_gif
 from discord_card import render as discord_card
 from gitlab_data import collect
 from profile_svg import activity_card, language_card, snake_card, streak_card
@@ -22,12 +23,13 @@ def main():
         "discord-server-card.svg": discord_card(root),
         "activity.json": json.dumps(data, indent=2) + "\n",
         "index.html": '<!doctype html><meta charset="utf-8"><title>GitLab profile assets</title>'
-        + ''.join(f'<p><img src="{name}.svg" alt="GitLab {name}"></p>' for name in ("streak", "languages", "activity", "snake")),
+        + ''.join(f'<p><img src="{name}.svg" alt="GitLab {name}"></p>' for name in ("streak", "languages", "activity")) + '<p><img src="snake.gif" alt="Animated contribution snake"></p>',
     }
     out = root / args.output
     out.mkdir(parents=True, exist_ok=True)
     for name, content in files.items():
         (out / name).write_text(content, encoding="utf-8")
+    (out / "snake.gif").write_bytes(snake_gif(data))
     print(f"Generated GitLab profile assets: {data['projects']} public projects, {data['events']} events.")
 
 

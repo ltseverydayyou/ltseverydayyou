@@ -15,6 +15,7 @@ pages:
   resource_group: profile-assets
   timeout: 15m
   script:
+    - python -m pip install --disable-pip-version-check Pillow==12.1.1
     - python scripts/refresh_profile.py
   pages:
     publish: public

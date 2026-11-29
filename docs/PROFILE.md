@@ -22,7 +22,7 @@ python scripts/refresh_profile.py
 python -m http.server 8080 --directory public
 ```
 
-The snake uses SVG and CSS animation without JavaScript or external images. It traverses every calendar cell, consumes activity squares, and loops. The static contribution grid remains visible when reduced motion is requested.
+The README uses an animated GIF so the snake remains visible in GitLab image previews that do not run SVG CSS animations. The SVG remains available as a separate asset. The generator requires Pillow 12.1.1 (install with python -m pip install Pillow==12.1.1).
 
 ## API references
 

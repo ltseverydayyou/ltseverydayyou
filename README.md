@@ -81,7 +81,7 @@
 
 <p align="center">
   <img
-    src="https://ltseverydayyou.gitlab.io/ltseverydayyou/snake.svg"
+    src="https://ltseverydayyou.gitlab.io/ltseverydayyou/snake.gif?v=2"
     alt="GitLab contribution snake animation"
   />
 </p>
