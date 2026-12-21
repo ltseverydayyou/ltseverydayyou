@@ -6,7 +6,7 @@ import xml.etree.ElementTree as ET
 
 
 INVITE = re.compile(r"https://(?:discord\.gg/|discord(?:app)?\.com/invite/)([A-Za-z0-9_-]+)", re.I)
-AGENT = "DiscordBot (https://gitlab.com/ltseverydayyou/ltseverydayyou, 1.0)"
+AGENT = "DiscordBot (https://github.com/ltseverydayyou/ltseverydayyou, 1.0)"
 
 
 def open_url(url, accept):
