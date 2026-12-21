@@ -1,0 +1,60 @@
+name: Refresh Profile cards
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 */6 * * *"
+      timezone: "Europe/Sofia"
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: scheduled-pages
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: source
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: gh-pages
+          path: site
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Refresh files
+        working-directory: source
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python -m pip install --disable-pip-version-check Pillow==12.1.1
+          python scripts/refresh_profile.py
+          test -s public/snake.gif
+          test -s public/activity.json
+          cp -R public/. "$GITHUB_WORKSPACE/site/"
+      - name: Publish changes
+        working-directory: site
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test -s index.html
+          jq -e '.publisher == "termux-github"' _pages-deployment.json >/dev/null
+          git add -A -- .
+          if git diff --cached --quiet; then
+            echo "Published files are current."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Refresh Profile cards"
+          git push origin HEAD:refs/heads/gh-pages
+          gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds" --silent
