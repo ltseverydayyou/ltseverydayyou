@@ -96,8 +96,8 @@ def render(data, seed=None):
     font=ImageFont.load_default(size=13)
     title=ImageFont.load_default(size=20)
     d.rounded_rectangle((0,0,w-1,h-1),radius=12,outline=BORDER)
-    d.text((24,16),"GitLab contribution snake",font=title,fill=INK)
-    d.text((40,215),f"{data['events']:,} public GitLab events - last 365 days",font=font,fill=MUTED)
+    d.text((24,16),"GitHub contribution snake",font=title,fill=INK)
+    d.text((40,215),f"{data['events']:,} GitHub contributions - last 365 days",font=font,fill=MUTED)
     prev=None
     active={}
     def point(x,y): return 40+x*16,66+y*16

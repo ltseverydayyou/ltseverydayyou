@@ -48,39 +48,39 @@
 <p align="center">
   <a href="https://discord.gg/zzjYhtMGFD">
     <img
-      src="https://ltseverydayyou.gitlab.io/ltseverydayyou/discord-server-card.svg?v=3"
+      src="https://ltseverydayyou.github.io/ltseverydayyou/discord-server-card.svg?v=4"
       alt="Nameless Admin Discord community - join server" width="760"
     />
   </a>
 </p>
 
-## GitLab Activity
+## GitHub Activity
 
 <p align="center">
   <img
     width="48%"
-    src="https://ltseverydayyou.gitlab.io/ltseverydayyou/streak.svg?v=3"
-    alt="GitLab activity streak"
+    src="https://ltseverydayyou.github.io/ltseverydayyou/streak.svg?v=4"
+    alt="GitHub activity streak"
   />
   <img
     width="48%"
-    src="https://ltseverydayyou.gitlab.io/ltseverydayyou/languages.svg?v=3"
-    alt="GitLab projects by primary language"
+    src="https://ltseverydayyou.github.io/ltseverydayyou/languages.svg?v=4"
+    alt="GitHub projects by primary language"
   />
 </p>
 
 <p align="center">
   <img
     width="96%"
-    src="https://ltseverydayyou.gitlab.io/ltseverydayyou/activity.svg?v=3"
-    alt="Public GitLab activity"
+    src="https://ltseverydayyou.github.io/ltseverydayyou/activity.svg?v=4"
+    alt="Public GitHub activity"
   />
 </p>
 
 ## Contribution Snake
 
 <p align="center">
-  <a href="https://ltseverydayyou.gitlab.io/ltseverydayyou/snake.gif?v=3">
-    <img src="./public/snake.gif" width="940" alt="GitLab contribution snake animation" />
+  <a href="https://ltseverydayyou.github.io/ltseverydayyou/snake.gif?v=4">
+    <img src="https://ltseverydayyou.github.io/ltseverydayyou/snake.gif?v=4" width="940" alt="GitHub contribution snake animation" />
   </a>
 </p>
