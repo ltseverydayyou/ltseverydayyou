@@ -16,7 +16,7 @@
   <text id="online" x="148" y="111" font-size="12" font-weight="600" fill="#9dd8a9">211 online</text>
   <rect x="276" y="94" width="153" height="26" rx="7" fill="#303030" />
   <circle cx="289" cy="107" r="4" fill="#aaa" />
-  <text id="members" x="300" y="111" font-size="12" font-weight="600" fill="#ababab">2,338 members</text>
+  <text id="members" x="300" y="111" font-size="12" font-weight="600" fill="#ababab">2,340 members</text>
   <rect x="565" y="54" width="171" height="42" rx="6" fill="#363636" stroke="#555555" />
   <text x="650.5" y="80" fill="#eeeeee" font-size="14" font-weight="700" text-anchor="middle">Join server</text>
   <path d="M714 69l5 5-5 5m-5-5h10" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
