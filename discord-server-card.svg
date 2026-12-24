@@ -13,7 +13,7 @@
   <text x="124" y="82" fill="#ababab" font-size="13">Updates, support, announcements &amp; community.</text>
   <rect x="124" y="94" width="143" height="26" rx="7" fill="#27342b" />
   <circle cx="137" cy="107" r="4" fill="#43cf8e" />
-  <text id="online" x="148" y="111" font-size="12" font-weight="600" fill="#9dd8a9">219 online</text>
+  <text id="online" x="148" y="111" font-size="12" font-weight="600" fill="#9dd8a9">178 online</text>
   <rect x="276" y="94" width="153" height="26" rx="7" fill="#303030" />
   <circle cx="289" cy="107" r="4" fill="#aaa" />
   <text id="members" x="300" y="111" font-size="12" font-weight="600" fill="#ababab">2,335 members</text>
