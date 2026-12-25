@@ -1,7 +1,7 @@
 {
   "username": "ltseverydayyou",
   "timezone": "Europe/Sofia",
-  "date": "2026-12-24",
+  "date": "2026-12-25",
   "source": "GitHub public contribution calendar",
   "projects": 44,
   "stars": 64,
@@ -23,7 +23,6 @@
     "Shell": 1
   },
   "daily": {
-    "2025-12-25": 9,
     "2025-12-26": 5,
     "2025-12-27": 3,
     "2025-12-28": 8,
@@ -387,10 +386,11 @@
     "2026-12-21": 93,
     "2026-12-22": 39,
     "2026-12-23": 39,
-    "2026-12-24": 4
+    "2026-12-24": 4,
+    "2026-12-25": 0
   },
   "current_streak": 4,
   "longest_streak": 78,
-  "active_days": 334,
-  "events": 3556
+  "active_days": 333,
+  "events": 3547
 }
