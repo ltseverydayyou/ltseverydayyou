@@ -387,10 +387,10 @@
     "2026-12-29": 10,
     "2026-12-30": 25,
     "2026-12-31": 2,
-    "2027-01-01": 0
+    "2027-01-01": 5
   },
-  "current_streak": 11,
+  "current_streak": 12,
   "longest_streak": 77,
-  "active_days": 335,
-  "events": 3583
+  "active_days": 336,
+  "events": 3588
 }
